@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐯 Свиток Легиона TIGERS — Для Бума 🐯</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Russo+One&family=Comic+Neue:wght@400;700&family=Press+Start+2P&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --tiger-orange: #FF8C00;
+            --tiger-dark: #1a1a2e;
+            --tiger-gold: #FFD700;
+            --tiger-red: #DC143C;
+            --tiger-cream: #FFF8DC;
+            --tiger-stripe: #2d2d2d;
+            --tiger-purple: #6A0DAD;
+        }
+
+        body {
+            background: var(--tiger-dark);
+            font-family: 'Comic Neue', cursive;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Падающий снег */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            animation: fall linear infinite;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Обложка */
+        .cover {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+        }
+
+        .cover-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 5px solid var(--tiger-gold);
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.5), 0 0 60px rgba(255, 140, 0, 0.3);
+            object-fit: cover;
+            animation: pulse 3s ease-in-out infinite;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(255, 140, 0, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(255, 140, 0, 0.8); }
+        }
+
+        .cover-title {
+            font-family: 'Russo One', sans-serif;
+            font-size: 3em;
+            color: var(--tiger-gold);
+            text-align: center;
+            margin-top: 30px;
+            text-shadow: 3px 3px 0 var(--tiger-orange), 6px 6px 0 rgba(0,0,0,0.3);
+            z-index: 2;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { text-shadow: 3px 3px 0 var(--tiger-orange), 6px 6px 0 rgba(0,0,0,0.3); }
+            to { text-shadow: 3px 3px 0 var(--tiger-orange), 6px 6px 0 rgba(0,0,0,0.3), 0 0 20px var(--tiger-gold); }
+        }
+
+        .cover-subtitle {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.5em;
+            color: var(--tiger-cream);
+            text-align: center;
+            margin-top: 15px;
+            z-index: 2;
+        }
+
+        .scroll-btn {
+            margin-top: 40px;
+            padding: 15px 40px;
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, var(--tiger-orange), var(--tiger-gold));
+            color: var(--tiger-dark);
+            border: 3px solid var(--tiger-gold);
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.3s;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px var(--tiger-gold);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Основной контент */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Комикс-панели */
+        .comic-panel {
+            background: var(--tiger-cream);
+            border: 4px solid var(--tiger-stripe);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .comic-panel.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .comic-panel::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(135deg, var(--tiger-orange), var(--tiger-gold));
+            border-radius: 18px;
+            z-index: -1;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px dashed var(--tiger-orange);
+        }
+
+        .panel-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--tiger-orange), var(--tiger-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.5em;
+            color: var(--tiger-dark);
+            border: 3px solid var(--tiger-stripe);
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .panel-author {
+            font-family: 'Russo One', sans-serif;
+            font-size: 1.8em;
+            color: var(--tiger-dark);
+        }
+
+        .panel-author .nickname {
+            color: var(--tiger-purple);
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        /* Речевой пузырь */
+        .speech-bubble {
+            background: white;
+            border: 3px solid var(--tiger-stripe);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: var(--tiger-dark);
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 15px solid var(--tiger-stripe);
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 33px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 12px solid white;
+        }
+
+        .speech-bubble .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .speech-bubble .highlight {
+            background: linear-gradient(120deg, rgba(255, 140, 0, 0.2), rgba(255, 215, 0, 0.2));
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .speech-bubble .ps {
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 2px dashed var(--tiger-orange);
+            padding-top: 10px;
+        }
+
+        /* Аудиоплеер - ИСПРАВЛЕННАЯ ВЕРСИЯ */
+        .audio-section {
+            background: linear-gradient(135deg, var(--tiger-orange), var(--tiger-gold));
+            border: 4px solid var(--tiger-stripe);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .audio-title {
+            font-family: 'Russo One', sans-serif;
+            font-size: 2em;
+            color: var(--tiger-dark);
+            margin-bottom: 20px;
+        }
+
+        .audio-player {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .audio-player audio {
+            width: 100%;
+            max-width: 600px;
+            height: 50px;
+            border-radius: 25px;
+            outline: none;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .audio-note {
+            margin-top: 15px;
+            font-size: 1.1em;
+            color: var(--tiger-dark);
+            font-weight: bold;
+        }
+
+        /* Финальная панель */
+        .final-panel {
+            background: linear-gradient(135deg, var(--tiger-red), #8B0000);
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .final-panel::before {
+            background: linear-gradient(135deg, var(--tiger-gold), var(--tiger-orange));
+        }
+
+        .final-message {
+            font-family: 'Russo One', sans-serif;
+            font-size: 2.5em;
+            color: var(--tiger-gold);
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .final-text {
+            font-size: 1.3em;
+            color: var(--tiger-cream);
+            line-height: 1.8;
+        }
+
+        .tiger-paw {
+            font-size: 3em;
+            margin: 20px 0;
+            animation: pawPrint 2s ease-in-out infinite;
+        }
+
+        @keyframes pawPrint {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(10deg); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .cover-title {
+                font-size: 2em;
+            }
+            .cover-image {
+                width: 200px;
+                height: 200px;
+            }
+            .panel-author {
+                font-size: 1.3em;
+            }
+            .speech-bubble {
+                font-size: 1em;
+            }
+            .final-message {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Тигриные полосы на фоне */
+        .tiger-stripes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--tiger-orange),
+                var(--tiger-orange) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+    </style>
+</head>
+<body>
+    <div class="tiger-stripes"></div>
+
+    <!-- Обложка -->
+    <section class="cover">
+        <img src="cover.png" alt="Tiger King" class="cover-image">
+        <h1 class="cover-title">📜 СВИТОК ЛЕГИОНА 📜</h1>
+        <p class="cover-subtitle">Для нашего дорогого Бума</p>
+        <button class="scroll-btn" onclick="document.querySelector('.content').scrollIntoView({behavior: 'smooth'})">
+            🐯 Открыть свиток 🐯
+        </button>
+    </section>
+
+    <!-- Основной контент -->
+    <div class="content">
+
+        <!-- Аудиоплеер -->
+        <div class="audio-section">
+            <h2 class="audio-title">🎵 Голос Легиона 🎵</h2>
+            <div class="audio-player">
+                <audio controls preload="metadata">
+                    <source src="audio.m4a" type="audio/mp4">
+                    <source src="audio.m4a" type="audio/x-m4a">
+                    <source src="audio.m4a" type="audio/aac">
+                    Твой браузер не поддерживает аудио.
+                </audio>
+            </div>
+            <p class="audio-note">🎧 Надень наушники и послушай послание от легиона!</p>
+        </div>
+
+        <!-- Панель 1: Vojo -->
+        <div class="comic-panel">
+            <div class="panel-header">
+                <div class="panel-number">1</div>
+                <div class="panel-author"><span class="nickname">𝑽𝒐𝒋𝒐</span></div>
+            </div>
+            <div class="speech-bubble">
+                <span class="emoji">⚔️</span>
+                Дом мой — легион, легионеры — семья,<br>
+                Наш легат впереди, как острие у копья.<br>
+                К вершинам Атреи за вечною славой,<br>
+                И в Бездны глубины за жестокой расправой.<br>
+                Его воля ведёт нас опять и опять,<br>
+                <span class="highlight">Мы идём за победой! Аве, легат!</span>
+            </div>
+        </div>
+
+        <!-- Панель 2: соленька -->
+        <div class="comic-panel">
+            <div class="panel-header">
+                <div class="panel-number">2</div>
+                <div class="panel-author"><span class="nickname">𝒔𝒐𝒍𝒆𝒏𝒌𝒂</span></div>
+            </div>
+            <div class="speech-bubble">
+                <span class="emoji">🎣</span>
+                Пыталась вспомнить какой-то мем, но кроме момента, когда я с вами на первом рифте обосралась, ничего не приходит в голову 😄 Ассоциация — <span class="highlight">"рыбак на кольце"</span>!<br><br>
+                А если серьёзно: Бум — классный лидер и хороший человек. С ним можно советоваться как по игре, так и по жизни. Он всегда поможет, горой за своих и за любой движ! <span class="highlight">Лучший в мире глава легиона</span>: не "машинит", адекватно оценивает ситуации и чётко решает проблемы (привет Афродите и пачкам на Гартуа). Честный, открытый, весёлый, пунктуальный и серьёзный лидер с высокими целями!
+            </div>
+        </div>
+
+        <!-- Панель 3: 𝑨𝑫𝑬𝑷𝑻𝑬 -->
+        <div class="comic-panel">
+            <div class="panel-header">
+                <div class="panel-number">3</div>
+                <div class="panel-author"><span class="nickname">𝑨𝑫𝑬𝑷𝑻𝑬</span></div>
+            </div>
+            <div class="speech-bubble">
+                <span class="emoji">🍺</span>
+                Желаю, чтобы в новом году <span class="highlight">пиво текло рекой</span>, а бабки сыпались с небес! Особенно желаю, чтобы шмот падал, точки точились, статы ролились, а легион — легионизировался. И чтобы хилы перестали быть ненужными (хотя бы иногда). И да, извинись! ))))
+                <div class="ps">P.S. Я за всю жизнь столько запятых не ставил 😄</div>
+            </div>
+        </div>
+
+        <!-- Панель 4: Persona -->
+        <div class="comic-panel">
+            <div class="panel-header">
+                <div class="panel-number">4</div>
+                <div class="panel-author"><span class="nickname">𝑷𝒆𝒓𝒔𝒐𝒏𝒂</span></div>
+            </div>
+            <div class="speech-bubble">
+                <span class="emoji">🚂</span>
+                Есть два типа РЛов. Одни думают, как быть единственным админом на сервере, и собирают кое-как один стак под себя. А есть такие, как <span class="highlight">Бумчик</span>: ему в рейдах на картину падает "0", но он всё равно тащит свой полосатый паровозик вперёд.<br><br>
+                <span class="highlight">Не надо быть попуском, надо быть Бумом!</span>
+            </div>
+        </div>
+
+        <!-- Панель 5: METAchan -->
+        <div class="comic-panel">
+            <div class="panel-header">
+                <div class="panel-number">5</div>
+                <div class="panel-author"><span class="nickname">𝑴𝑬𝑻𝑨𝒄𝒉𝒂𝒏</span></div>
+            </div>
+            <div class="speech-bubble">
+                <span class="emoji">💖</span>
+                Даров! Блииин, я забыл выполнить просьбу по поводу "Свитка легиона" вовремя... Но если ещё не поздно: <span class="highlight">огромная благодарность за новых друзей, крутой коллектив и прекрасно проведённое время!</span><br><br>
+                А от МЕТЫчана — сердечко! )) 💖
+            </div>
+        </div>
+
+        <!-- Панель 6: JabaPsykopat -->
+        <div class="comic-panel">
+            <div class="panel-header">
+                <div class="panel-number">6</div>
+                <div class="panel-author"><span class="nickname">𝑱𝒂𝒃𝒂𝑷𝒔𝒚𝒌𝒐𝒑𝒂𝒕</span></div>
+            </div>
+            <div class="speech-bubble">
+                <span class="emoji">😄</span>
+                Не мастак я в словах, но что получилось, то получилось. <span class="highlight">Крутой чувак</span>, анекдоты смешные, задорный и приятный человек — как РЛ мне очень нравишься. Воспоминания сложно выбрать одно: все хорошие и смешные, приятно проводить с тобой время. Желаю тебе <span class="highlight">Света и инета побольше</span> (казалось бы, при чём тут Света? 😄). Пусть сбудутся все задумки, а самое главное — здоровья и мирного времени!
+            </div>
+        </div>
+
+        <!-- Панель 7: 𝒔𝒂𝒈𝒂𝒎𝒆 -->
+        <div class="comic-panel">
+            <div class="panel-header">
+                <div class="panel-number">7</div>
+                <div class="panel-author"><span class="nickname">𝒔𝒂𝒈𝒂𝒎𝒆</span></div>
+            </div>
+            <div class="speech-bubble">
+                <span class="emoji">🛡️</span>
+                Ценю Бума как РЛа за отношение к людям и умение собирать пачки на активности, зная, как это непросто. За отличные коллы в ПВП, готовность брать на себя ответственность и удивительное умение переводить спорные ситуации и конфликты в шутку, чтобы сгладить любые негативные моменты в легионе.<br><br>
+                Ценю за смелость публиковать аудиозаписи — многим до такого уровня ещё расти и расти! 😄<br><br>
+                В целом, достойный, добрый мужик с отличным пониманием, как найти подход к каждому. А помимо этого, из Харькова априори не могут спавниться плохие люди в нашем небольшом комьюнити. <span class="highlight">Поэтому — лайк!</span>
+            </div>
+        </div>
+
+        <!-- Панель 8: ШтирлиЦ -->
+        <div class="comic-panel">
+            <div class="panel-header">
+                <div class="panel-number">8</div>
+                <div class="panel-author"><span class="nickname">ШтирлиЦ</span></div>
+            </div>
+            <div class="speech-bubble">
+                <span class="emoji">🎯</span>
+                Дорогой легион, с Новым годом! Желаю нам брать новые вершины и легко, весело проходить все данжи — и будущие, и прошлые.<br><br>
+                Отдельно для Бума: пусть в Дискорде почаще кричат: <span class="highlight">"Опять этот чёртов Бум вытащил из данжа и крылья, и рыжую картину, и топ-шмот! Чёртов везунчик!"</span> 😄<br><br>
+                Желаю всем не отставать от общей движухи и получать удовольствие от игры. Здоровья вам, а остальное приложится!
+            </div>
+        </div>
+
+        <!-- Финальная панель -->
+        <div class="comic-panel final-panel">
+            <div class="tiger-paw">🐯👑🐯</div>
+            <h2 class="final-message">С НОВЫМ ГОДОМ, БУМ!</h2>
+            <p class="final-text">
+                Ты — сердце нашего легиона.<br>
+                Спасибо за всё, что ты делаешь для нас.<br>
+                Пусть новый год принесёт тебе<br>
+                <span class="highlight" style="background: rgba(255,215,0,0.3); padding: 5px 15px; border-radius: 10px;">море счастья, здоровья и легендарного дропа!</span><br><br>
+                Твой легион TIGERS 🐯
+            </p>
+            <div class="tiger-paw">🎄✨🎄</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Создание снежинок
+        function createSnowflakes() {
+            const snowflakes = ['❄', '❅', '❆', '✦', '✧'];
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+                snowflake.style.opacity = Math.random();
+                document.body.appendChild(snowflake);
+            }
+        }
+
+        // Анимация появления панелей при скролле
+        function animateOnScroll() {
+            const panels = document.querySelectorAll('.comic-panel');
+            panels.forEach(panel => {
+                const rect = panel.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    panel.classList.add('visible');
+                }
+            });
+        }
+
+        // Инициализация
+        window.addEventListener('load', () => {
+            createSnowflakes();
+            animateOnScroll();
+        });
+
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Пасхалка: клик по обложке
+        document.querySelector('.cover-image').addEventListener('click', function() {
+            this.style.transform = 'rotate(360deg) scale(1.2)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
