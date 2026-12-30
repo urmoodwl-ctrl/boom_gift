@@ -30,7 +30,6 @@
             position: relative;
         }
 
-        /* Падающий снег */
         .snowflake {
             position: fixed;
             top: -10px;
@@ -42,12 +41,9 @@
         }
 
         @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(360deg);
-            }
+            to { transform: translateY(100vh) rotate(360deg); }
         }
 
-        /* Обложка */
         .cover {
             position: relative;
             width: 100%;
@@ -63,18 +59,14 @@
         .cover::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            top: 0; left: 0; right: 0; bottom: 0;
             background: 
                 radial-gradient(circle at 20% 50%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
                 radial-gradient(circle at 80% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
         }
 
         .cover-image {
-            width: 300px;
-            height: 300px;
+            width: 300px; height: 300px;
             border-radius: 50%;
             border: 5px solid var(--tiger-gold);
             box-shadow: 0 0 30px rgba(255, 140, 0, 0.5), 0 0 60px rgba(255, 140, 0, 0.3);
@@ -139,7 +131,6 @@
             50% { transform: translateY(-10px); }
         }
 
-        /* Основной контент */
         .content {
             max-width: 1200px;
             margin: 0 auto;
@@ -148,7 +139,6 @@
             z-index: 1;
         }
 
-        /* Комикс-панели */
         .comic-panel {
             background: var(--tiger-cream);
             border: 4px solid var(--tiger-stripe);
@@ -170,10 +160,7 @@
         .comic-panel::before {
             content: '';
             position: absolute;
-            top: -4px;
-            left: -4px;
-            right: -4px;
-            bottom: -4px;
+            top: -4px; left: -4px; right: -4px; bottom: -4px;
             background: linear-gradient(135deg, var(--tiger-orange), var(--tiger-gold));
             border-radius: 18px;
             z-index: -1;
@@ -188,8 +175,7 @@
         }
 
         .panel-number {
-            width: 60px;
-            height: 60px;
+            width: 60px; height: 60px;
             background: linear-gradient(135deg, var(--tiger-orange), var(--tiger-gold));
             border-radius: 50%;
             display: flex;
@@ -214,7 +200,6 @@
             text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
         }
 
-        /* Речевой пузырь */
         .speech-bubble {
             background: white;
             border: 3px solid var(--tiger-stripe);
@@ -229,10 +214,8 @@
         .speech-bubble::before {
             content: '';
             position: absolute;
-            top: -15px;
-            left: 30px;
-            width: 0;
-            height: 0;
+            top: -15px; left: 30px;
+            width: 0; height: 0;
             border-left: 15px solid transparent;
             border-right: 15px solid transparent;
             border-bottom: 15px solid var(--tiger-stripe);
@@ -241,10 +224,8 @@
         .speech-bubble::after {
             content: '';
             position: absolute;
-            top: -10px;
-            left: 33px;
-            width: 0;
-            height: 0;
+            top: -10px; left: 33px;
+            width: 0; height: 0;
             border-left: 12px solid transparent;
             border-right: 12px solid transparent;
             border-bottom: 12px solid white;
@@ -271,7 +252,6 @@
             padding-top: 10px;
         }
 
-        /* Аудиоплеер - ИСПРАВЛЕННАЯ ВЕРСИЯ */
         .audio-section {
             background: linear-gradient(135deg, var(--tiger-orange), var(--tiger-gold));
             border: 4px solid var(--tiger-stripe);
@@ -317,7 +297,6 @@
             font-weight: bold;
         }
 
-        /* Финальная панель */
         .final-panel {
             background: linear-gradient(135deg, var(--tiger-red), #8B0000);
             text-align: center;
@@ -353,33 +332,18 @@
             50% { transform: scale(1.2) rotate(10deg); }
         }
 
-        /* Адаптивность */
         @media (max-width: 768px) {
-            .cover-title {
-                font-size: 2em;
-            }
-            .cover-image {
-                width: 200px;
-                height: 200px;
-            }
-            .panel-author {
-                font-size: 1.3em;
-            }
-            .speech-bubble {
-                font-size: 1em;
-            }
-            .final-message {
-                font-size: 1.8em;
-            }
+            .cover-title { font-size: 2em; }
+            .cover-image { width: 200px; height: 200px; }
+            .panel-author { font-size: 1.3em; }
+            .speech-bubble { font-size: 1em; }
+            .final-message { font-size: 1.8em; }
         }
 
-        /* Тигриные полосы на фоне */
         .tiger-stripes {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             pointer-events: none;
             z-index: -1;
             opacity: 0.03;
@@ -396,7 +360,6 @@
 <body>
     <div class="tiger-stripes"></div>
 
-    <!-- Обложка -->
     <section class="cover">
         <img src="cover.png" alt="Tiger King" class="cover-image">
         <h1 class="cover-title">📜 СВИТОК ЛЕГИОНА 📜</h1>
@@ -406,10 +369,8 @@
         </button>
     </section>
 
-    <!-- Основной контент -->
     <div class="content">
 
-        <!-- Аудиоплеер -->
         <div class="audio-section">
             <h2 class="audio-title">🎵 Голос Легиона 🎵</h2>
             <div class="audio-player">
@@ -423,7 +384,6 @@
             <p class="audio-note">🎧 Надень наушники и послушай послание от легиона!</p>
         </div>
 
-        <!-- Панель 1: Vojo -->
         <div class="comic-panel">
             <div class="panel-header">
                 <div class="panel-number">1</div>
@@ -440,7 +400,6 @@
             </div>
         </div>
 
-        <!-- Панель 2: соленька -->
         <div class="comic-panel">
             <div class="panel-header">
                 <div class="panel-number">2</div>
@@ -453,7 +412,6 @@
             </div>
         </div>
 
-        <!-- Панель 3: 𝑨𝑫𝑬𝑷𝑻𝑬 -->
         <div class="comic-panel">
             <div class="panel-header">
                 <div class="panel-number">3</div>
@@ -466,7 +424,6 @@
             </div>
         </div>
 
-        <!-- Панель 4: Persona -->
         <div class="comic-panel">
             <div class="panel-header">
                 <div class="panel-number">4</div>
@@ -479,7 +436,6 @@
             </div>
         </div>
 
-        <!-- Панель 5: METAchan -->
         <div class="comic-panel">
             <div class="panel-header">
                 <div class="panel-number">5</div>
@@ -492,7 +448,6 @@
             </div>
         </div>
 
-        <!-- Панель 6: JabaPsykopat -->
         <div class="comic-panel">
             <div class="panel-header">
                 <div class="panel-number">6</div>
@@ -504,7 +459,6 @@
             </div>
         </div>
 
-        <!-- Панель 7: 𝒔𝒂𝒈𝒂𝒎𝒆 -->
         <div class="comic-panel">
             <div class="panel-header">
                 <div class="panel-number">7</div>
@@ -518,7 +472,6 @@
             </div>
         </div>
 
-        <!-- Панель 8: ШтирлиЦ -->
         <div class="comic-panel">
             <div class="panel-header">
                 <div class="panel-number">8</div>
@@ -532,7 +485,19 @@
             </div>
         </div>
 
-        <!-- Финальная панель -->
+        <!-- НОВАЯ ПАНЕЛЬ: Lorely -->
+        <div class="comic-panel">
+            <div class="panel-header">
+                <div class="panel-number">9</div>
+                <div class="panel-author"><span class="nickname">𝑳𝒐𝒓𝒆𝒍𝒚</span></div>
+            </div>
+            <div class="speech-bubble">
+                <span class="emoji">🔥</span>
+                Тэк, я тут чутка с температурой откисаю, но пока на ногах, давай про Бума) Пару строк значит)<br><br>
+                Ну собсна меня радует, что человек, как и я, <span class="highlight">за любой кипиш, кроме голодовки!</span> Пойти в рифты 5 vs 20? О/ Тренить хард Рудру с половиной рандомов? <span class="highlight">Ваще не вопрос!</span> Ну и конечно хорошо, что человек радеет за то, чтобы в леге был какой-то движняк!
+            </div>
+        </div>
+
         <div class="comic-panel final-panel">
             <div class="tiger-paw">🐯👑🐯</div>
             <h2 class="final-message">С НОВЫМ ГОДОМ, БУМ!</h2>
@@ -549,7 +514,6 @@
     </div>
 
     <script>
-        // Создание снежинок
         function createSnowflakes() {
             const snowflakes = ['❄', '❅', '❆', '✦', '✧'];
             for (let i = 0; i < 50; i++) {
@@ -565,7 +529,6 @@
             }
         }
 
-        // Анимация появления панелей при скролле
         function animateOnScroll() {
             const panels = document.querySelectorAll('.comic-panel');
             panels.forEach(panel => {
@@ -576,7 +539,6 @@
             });
         }
 
-        // Инициализация
         window.addEventListener('load', () => {
             createSnowflakes();
             animateOnScroll();
@@ -584,7 +546,6 @@
 
         window.addEventListener('scroll', animateOnScroll);
 
-        // Пасхалка: клик по обложке
         document.querySelector('.cover-image').addEventListener('click', function() {
             this.style.transform = 'rotate(360deg) scale(1.2)';
             setTimeout(() => {
